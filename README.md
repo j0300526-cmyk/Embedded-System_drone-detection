@@ -10,21 +10,11 @@
 | 추적이 끊긴 영상에서 무엇이 효과가 있었나? | DJI_0355에서 렌즈 설정과 처리 간격을 고정하고 시작점을 0초에서 12초로 옮기자 지도에 남은 키프레임이 **31 → 91개**로 늘었다. |
 | 직접 실행해 볼 수 있는 기능은? | PC 예제에 영상을 넣으면 탐지 MP4와 CSV가 생성된다. COLMAP을 설치하면 같은 영상의 원본 프레임으로 3D 점군도 만들 수 있다. |
 
-[PC 예제 실행 가이드](examples/video-reconstruction/README.md) · [SLAM 발표자료 13장](docs/slam-presentation.pptx) · [실험 A–H 비교](docs/slam-experiments.md)
+[PC 탐지 시연](#pc-탐지-시연) · [PC 예제 실행 가이드](examples/video-reconstruction/README.md) · [SLAM 발표자료 13장](docs/slam-presentation.pptx) · [실험 A–H 비교](docs/slam-experiments.md)
 
 ![DJI_0358과 DJI_0355의 녹화 영상에서 사람과 차량에 탐지 박스가 표시된 두 장면](figures/fig01_detection_examples.png)
 
 *탐지 결과 화면. 초록색 박스는 모델의 출력이다. 정확도는 별도로 검수한 정답 라벨을 사용해 계산했다.*
-
-<details>
-<summary>PC 예제 시연 GIF · 입력 영상과 탐지 결과 비교</summary>
-
-![고양이 사진의 위치와 크기를 바꾼 입력 영상과 실제 YOLO 출력. 하단에 같은 프레임의 CSV 좌표를 표시했다.](figures/pc-detection-demo.gif)
-
-왼쪽은 입력, 오른쪽은 프로그램이 저장한 MP4다. 아래 숫자는 같은 프레임의 CSV에서 읽었다. 24프레임 중 고양이가 처음 등장하는 3번째 프레임부터 재생한다. 이 클립은 PC 예제의 출력 검사에 사용했다. [테스트 실행법과 사진 출처](examples/video-reconstruction/README.md#출력-일치-테스트)
-
-</details>
-<!-- 시연 영상 링크 위치: 영상 입력부터 CSV, 희소 점군 확인까지 이어지는 녹화본. -->
 
 ## 2. 개발 배경 및 문제 정의
 
@@ -140,6 +130,14 @@ flowchart TB
 푸른 점은 희소 PLY의 특징점, 주황색 선은 사진 순서대로 이은 카메라 중심이다. 두 그림은 여섯 번째 사진의 카메라를 기준으로 같은 장면을 정면과 위에서 본 것이다. 축은 상대 단위이며, 중앙 분포가 보이도록 표시 범위를 확대했다. 점 3,512개는 전체 PLY 기준이다. [입력 사진 · Pierre Moulon, Sceaux Castle](https://github.com/openMVG/ImageDataset_SceauxCastle)
 
 </details>
+
+### PC 탐지 시연
+
+![왼쪽은 테스트 입력 영상, 오른쪽은 YOLO가 박스를 그린 MP4. 하단에 같은 프레임의 CSV 좌표가 표시된다.](figures/pc-detection-demo.gif)
+
+24프레임 테스트 영상에서 고양이가 보이는 20프레임 모두 CSV 좌표와 화면의 박스가 일치했고, 빈 4프레임에는 탐지 기록이 없었다. 한 프레임의 CSV 좌표를 일부러 옮겨 보니 테스트가 해당 프레임의 오류를 잡았다. GIF는 고양이가 처음 등장하는 3번째 프레임부터 재생한다. [테스트 코드](examples/video-reconstruction/tests/check_video_outputs.py) · [재실행 방법과 입력 출처](examples/video-reconstruction/README.md#출력-일치-테스트)
+
+<!-- 시연 영상 링크 위치: 영상 입력부터 CSV, 희소 점군 확인까지 이어지는 녹화본. -->
 
 <a id="내-영상으로-실행하기"></a>
 
