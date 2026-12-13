@@ -10,6 +10,12 @@
 
 [SLAM 발표자료 · 13장](docs/slam-presentation.pptx) · [SLAM 실험 A–H 비교](docs/slam-experiments.md) · [모델 평가 데이터](evidence/detection-metrics.json) · [결과 그림과 캡션](figures/FIGURE_CAPTIONS.md)
 
+## 내 영상으로 실행하기
+
+PC용 Python 예제는 녹화 영상을 받아 탐지 박스를 그린 MP4와 프레임별 CSV를 저장한다. 카메라가 이동하며 촬영한 영상에서는 원본 프레임을 추출해 COLMAP 점군도 만들 수 있다. 아래 실험 표는 Orange Pi 5와 stella_vslam에서 얻은 측정값이다.
+
+[설치 및 실행 예시](examples/video-reconstruction/README.md) · [영상 탐지 코드](examples/video-reconstruction/detect_video.py) · [COLMAP 복원 코드](examples/video-reconstruction/colmap_pipeline.py)
+
 ## Orange Pi 5에서 추론하고 노트북에서 표시하기
 
 보드는 입력 영상의 일부 프레임을 골라 RKNN 모델을 실행한다. 노트북은 SSH 터널로 박스를 그리기 전의 JPEG와 탐지 결과를 함께 받아, 프레임 ID를 확인한 뒤 원본 영상 좌표를 화면 크기에 맞춰 박스를 그린다. 보드에서 주석 이미지를 디스크에 저장하는 과정은 생략할 수 있다.
