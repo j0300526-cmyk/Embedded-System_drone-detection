@@ -16,7 +16,14 @@
 
 *탐지 결과 화면. 초록색 박스는 모델의 출력이다. 정확도는 별도로 검수한 정답 라벨을 사용해 계산했다.*
 
-<!-- 시연 GIF 삽입 위치: PC 예제에서 같은 영상의 원본 프레임과 탐지 MP4를 나란히 보여 주는 짧은 클립. -->
+<details>
+<summary>PC 예제 시연 GIF · 입력 영상과 탐지 결과 비교</summary>
+
+![고양이 사진의 위치와 크기를 바꾼 입력 영상과 실제 YOLO 출력. 하단에 같은 프레임의 CSV 좌표를 표시했다.](figures/pc-detection-demo.gif)
+
+왼쪽은 입력, 오른쪽은 프로그램이 저장한 MP4다. 아래 숫자는 같은 프레임의 CSV에서 읽었다. 24프레임 중 고양이가 처음 등장하는 3번째 프레임부터 재생한다. 이 클립은 PC 예제의 출력 검사에 사용했다. [테스트 실행법과 사진 출처](examples/video-reconstruction/README.md#출력-일치-테스트)
+
+</details>
 <!-- 시연 영상 링크 위치: 영상 입력부터 CSV, 희소 점군 확인까지 이어지는 녹화본. -->
 
 ## 2. 개발 배경 및 문제 정의
@@ -75,7 +82,7 @@ flowchart TB
 
 | 경로 | 내용 |
 | --- | --- |
-| [examples/video-reconstruction/](examples/video-reconstruction/) | PC 예제의 Python 소스 2개, 의존성, 설치·실행 가이드 |
+| [examples/video-reconstruction/](examples/video-reconstruction/) | PC 예제 소스, 의존성, 설치·실행 가이드, 출력 일치 테스트 |
 | [evidence/](evidence/) | 모델별 측정값, F1 동점 재평가, 프레임 전송 시험 JSON |
 | [docs/](docs/) | SLAM 실험 A–H의 조건·해석과 발표 슬라이드 |
 | [figures/](figures/) | 탐지·검수·매핑 그림, 캡션, 보드 구성도 |
@@ -124,6 +131,15 @@ flowchart TB
 지도 연결 시간은 실행 로그의 프레임 번호를 영상 시각으로 환산한 추정치다. 아래 그림에는 DJI_0358 뷰어의 표시용 점 3,301개와 키프레임 위치 153개가 들어 있다. 원본 랜드마크 수와 표시용 점 수가 다른 이유는 기록에서 확인되지 않았다. [그림 설명](figures/FIGURE_CAPTIONS.md)
 
 ![DJI_0358의 카메라 궤적과 희소 점군을 평면과 3차원에서 본 결과](figures/fig03_slam_point_map.png)
+
+<details>
+<summary>PC 예제에서 생성한 COLMAP 점군 보기</summary>
+
+![Sceaux Castle 사진 11장으로 복원한 특징점의 정면 및 평면 투영과 촬영 순서별 카메라 위치](figures/pc-colmap-projections.png)
+
+푸른 점은 희소 PLY의 특징점, 주황색 선은 사진 순서대로 이은 카메라 중심이다. 두 그림은 여섯 번째 사진의 카메라를 기준으로 같은 장면을 정면과 위에서 본 것이다. 축은 상대 단위이며, 중앙 분포가 보이도록 표시 범위를 확대했다. 점 3,512개는 전체 PLY 기준이다. [입력 사진 · Pierre Moulon, Sceaux Castle](https://github.com/openMVG/ImageDataset_SceauxCastle)
+
+</details>
 
 <a id="내-영상으로-실행하기"></a>
 

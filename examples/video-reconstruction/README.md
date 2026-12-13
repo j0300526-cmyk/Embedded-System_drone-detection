@@ -61,3 +61,19 @@ python detect_video.py --source "input.mp4" --reconstruct dense --output outputs
 ## 실행 확인
 
 Windows에서 Python 3.11.9, Ultralytics 8.4.210, OpenCV 4.14.0, COLMAP 4.2.1 CPU 빌드로 확인했다. 공개 건물 사진 11장을 800×600 영상으로 묶어 모든 프레임을 처리한 결과, 탐지 MP4와 CSV가 생성됐고 COLMAP이 11장 모두를 등록해 점 3,512개의 희소 PLY를 만들었다. 이 수치는 PC 예제의 실행 확인 결과다. GPU 밀집 복원은 이번 확인 범위에서 제외했다. [검증에 사용한 Sceaux Castle 사진](https://github.com/openMVG/ImageDataset_SceauxCastle)
+
+## 출력 일치 테스트
+
+이 예제 폴더에서 가상환경을 활성화한 뒤 아래 명령을 실행하면 기본 YOLO11n 모델로 CPU 추론을 수행하고 실제 MP4·CSV·JPEG를 검증한다. 테스트 결과물은 임시 폴더에서 검사한 뒤 정리한다. 이미 내려받은 가중치는 `--model`로 지정할 수 있다.
+
+```sh
+python tests/check_video_outputs.py
+```
+
+| 검사 대상 | 이 입력에서 확인한 내용 |
+| --- | --- |
+| MP4와 CSV | 출력 영상 24프레임을 디코딩했다. 3–22번째 프레임에서 고양이 한 건씩을 기록했고, 처음과 끝의 빈 4프레임에는 탐지 행이 없었다. |
+| 시간과 박스 | 각 CSV 시각이 8 fps 입력의 프레임 번호와 맞았다. 입력·출력 영상의 픽셀 차이를 이용해 각 박스 네 변 길이의 80%를 초과하는 구간에서 테두리 위치가 일치하는지 검사했다. MP4 압축을 고려해 각 방향으로 2픽셀의 오차를 허용했다. |
+| 추출 JPEG | 5프레임 간격으로 저장된 1·6·11·16·21번째 JPEG가 해당 원본 프레임을 같은 품질로 인코딩한 바이트와 일치했다. |
+
+입력은 Stefan van der Walt의 CC0 고양이 사진 *Chelsea*를 회색 배경 안에서 이동·확대한 3초짜리 영상이다. 이 검사는 탐지 결과를 파일과 화면에 올바르게 기록하는지 확인한다. 드론 영상의 사람·차량 정확도는 프로젝트 README의 별도 평가 표에서 볼 수 있다. [원본 사진과 이용 조건](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.chelsea) · [테스트 입력 MP4](tests/moving-cat.mp4) · [검사 코드](tests/check_video_outputs.py) · [결과 GIF](../../figures/pc-detection-demo.gif)
