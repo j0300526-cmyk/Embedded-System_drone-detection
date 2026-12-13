@@ -1,0 +1,12 @@
+{
+  "checked_at_utc": "2026-11-30T06:34:34.675636+00:00",
+  "scope": "short DJI_0355 real RKNN/SSH smoke check; not a sustained FPS benchmark",
+  "status": "passed",
+  "received_distinct_frames": 6,
+  "receiver_drawn_boxes": 4,
+  "frame_id_pairing": true,
+  "mismatched_frame_rejected": true,
+  "unannotated_preview_exact_jpeg_match": true,
+  "saved_image_count": 0,
+  "clean_exit": true
+}

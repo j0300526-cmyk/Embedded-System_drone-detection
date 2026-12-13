@@ -1,0 +1,133 @@
+{
+  "scope": "Offline audit with identical stored detections/GT; no new inference",
+  "method": "Evaluate F1 at the end of each equal-confidence group after IoU0.5 matching",
+  "ap50_and_recall_results_unchanged": true,
+  "results": [
+    {
+      "dataset": "DJI_0351",
+      "object_class": "person",
+      "model": "yolov8n-rk3588-int8",
+      "original_max_f1": {
+        "conf": 0.0497,
+        "precision": 0.7843137254901961,
+        "recall": 0.18867924528301888,
+        "f1": 0.3041825095057034,
+        "tp": 40,
+        "fp": 11,
+        "fn": 172
+      },
+      "score_grouped_max_f1": {
+        "confidence": 0.049656,
+        "f1": 0.30303030303030304,
+        "tp": 40,
+        "fp": 12,
+        "fn": 172
+      }
+    },
+    {
+      "dataset": "DJI_0351",
+      "object_class": "person",
+      "model": "yolo11n-rk3588-int8",
+      "original_max_f1": {
+        "conf": 0.0091,
+        "precision": 0.38016528925619836,
+        "recall": 0.2169811320754717,
+        "f1": 0.2762762762762763,
+        "tp": 46,
+        "fp": 75,
+        "fn": 166
+      },
+      "score_grouped_max_f1": {
+        "confidence": 0.00908,
+        "f1": 0.2713864306784661,
+        "tp": 46,
+        "fp": 81,
+        "fn": 166
+      }
+    },
+    {
+      "dataset": "DJI_0351",
+      "object_class": "person",
+      "model": "yolov8s-rk3588-int8",
+      "original_max_f1": {
+        "conf": 0.0138,
+        "precision": 0.56,
+        "recall": 0.2641509433962264,
+        "f1": 0.358974358974359,
+        "tp": 56,
+        "fp": 44,
+        "fn": 156
+      },
+      "score_grouped_max_f1": {
+        "confidence": 0.013809,
+        "f1": 0.35443037974683544,
+        "tp": 56,
+        "fp": 48,
+        "fn": 156
+      }
+    },
+    {
+      "dataset": "DJI_0358",
+      "object_class": "car",
+      "model": "yolov8n-rk3588-int8",
+      "original_max_f1": {
+        "conf": 0.0062,
+        "precision": 0.42151162790697677,
+        "recall": 0.2190332326283988,
+        "f1": 0.28827037773359837,
+        "tp": 145,
+        "fp": 199,
+        "fn": 517
+      },
+      "score_grouped_max_f1": {
+        "confidence": 0.006207,
+        "f1": 0.2882703777335984,
+        "tp": 145,
+        "fp": 199,
+        "fn": 517
+      }
+    },
+    {
+      "dataset": "DJI_0358",
+      "object_class": "car",
+      "model": "yolo11n-rk3588-int8",
+      "original_max_f1": {
+        "conf": 0.0061,
+        "precision": 0.371571072319202,
+        "recall": 0.22507552870090636,
+        "f1": 0.28033866415804326,
+        "tp": 149,
+        "fp": 252,
+        "fn": 513
+      },
+      "score_grouped_max_f1": {
+        "confidence": 0.006053,
+        "f1": 0.28033866415804326,
+        "tp": 149,
+        "fp": 252,
+        "fn": 513
+      }
+    },
+    {
+      "dataset": "DJI_0358",
+      "object_class": "car",
+      "model": "yolov8s-rk3588-int8",
+      "original_max_f1": {
+        "conf": 0.0069,
+        "precision": 0.4943820224719101,
+        "recall": 0.3323262839879154,
+        "f1": 0.3974706413730804,
+        "tp": 220,
+        "fp": 225,
+        "fn": 442
+      },
+      "score_grouped_max_f1": {
+        "confidence": 0.006904,
+        "f1": 0.3974706413730804,
+        "tp": 220,
+        "fp": 225,
+        "fn": 442
+      }
+    }
+  ]
+}
